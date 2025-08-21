@@ -200,7 +200,8 @@ Julia's top-level directory when Julia was built, as recorded by the entries in
 `Base._included_files`.
 """
 const basebuilddir = begin
-    sysimg = filter(x->endswith(x[2], "sysimg.jl"), Base._included_files)[1][2]
+    pat = r"^sysim.*\.jl$"
+    sysimg = filter(x->occursin(pat, basename(x[2])), Base._included_files)[1][2]
     dirname(dirname(sysimg))
 end
 
